@@ -1,66 +1,36 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { POSTS } from '@/lib/posts';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="page">
+      <section className="hero">
+        <h1>Notas sobre desenvolvimento web moderno</h1>
+        <p>
+          Todas as páginas deste blog são geradas em <strong>build time</strong> (Static Site
+          Generation) com o App Router do Next.js — nenhuma delas roda JavaScript de busca de
+          dados no navegador.
+        </p>
+      </section>
+
+      <ul className="post-list">
+        {POSTS.map(post => (
+          <li key={post.slug} className="post-card">
+            <Link href={`/posts/${post.slug}`}>
+              <h2>{post.title}</h2>
+              <p>{post.excerpt}</p>
+              <div className="post-meta">
+                <span>{new Date(post.date).toLocaleDateString('pt-br')}</span>
+                <div className="tags">
+                  {post.tags.map(tag => (
+                    <span key={tag} className="tag-pill">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }
